@@ -1,12 +1,9 @@
-class LibraryError(Exception):
-    """Базовый класс для всех ошибок библиотеки"""
+class CompanyError(Exception):
+    """Базовое исключение для информационной системы компании"""
     pass
-class BoookAlreadyExistsError(LibraryError)
-        """Ошибка: книга уже есть в базе"""
-        def _init(self, title):
-            self.title = title
-            self.message = f"Книга с названием '{title}' уже существвует в каталоге"
-            super()._init_(self.messag)
-class BookNotFoundError(LibraryError):
-    """Ошибка: Книга не найдена"""
-    pass
+
+class ProjectExistsError(CompanyError):
+    """Ошибка: программный продукт уже существует в базе"""
+    def __init__(self, title):
+        self.message = f"Продукт '{title}' уже зарегистрирован в системе!"
+        super().__init__(self.message)

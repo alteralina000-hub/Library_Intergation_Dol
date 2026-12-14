@@ -1,23 +1,9 @@
-cat << 'EOF' > data_service.py
-PROJECTS_DB = [
-    {"id": 1, "title": "CRM-система", "lead": "А.В. Смирнов"},
-        {"id": 2, "title": "Мобильный банк", "lead": "Е.И. Кузнецова"},
-            {"id": 3, "title": "Онлайн-платформа", "lead": "Д.С. Попов"}
-            ]
-            
-            def get_all_projects():
-                return PROJECTS_DB
-                
-                def get_project_by_index(index):
-                    return PROJECTS_DB[index]
-                    EOF
-                    
-                    cat << 'EOF' > main.py
-                    from data_service import get_project_by_index
-
-                    print("Пытаемся получить продукт с индексом 10...")
-                    print(get_project_by_index(10))
-                    EOF
-
-                    python main.py
-                    
+python -c '
+with open("data_service.py", "r", encoding="utf-8") as f:
+    text = f.read()
+target = "def add_new_project(title, lead, budget):\n"
+check = target + "    if not title or not str(title).strip():\n        raise ValueError(\"Название проекта не может быть пустым!\")\n    if not lead or not str(lead).strip():\n        raise ValueError(\"Руководитель проекта не может быть пустым!\")\n"
+if target in text and "не может быть пустым" not in text:
+    with open("data_service.py", "w", encoding="utf-8") as f:
+        f.write(text.replace(target, check, 1))
+' && python -m unittest -v test_e2e.py

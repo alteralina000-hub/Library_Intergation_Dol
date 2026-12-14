@@ -20,8 +20,18 @@ def format_project_card(project_id):
         return "Ошибка: некорректный формат ID проекта."
     project = get_project_by_id(project_id)
     if not project:
-        return f"Проект с ID {project_id} не найден."
+        return f"Продукт с ID {project_id} не найден"
     return (
-        f"Проект №{project['id']}: {project['title']} | "
+        f"Продукт №{project['id']}: {project['title']} | "
         f"Руководитель: {project['lead']} | Бюджет: {project['budget']} руб."
     )
+def ask_user_for_project_id():
+    """Запрашивает у пользователя ID IT-проекта с проверкой корректности ввода"""
+    while True:
+        print("Введите ID IT-проекта для поиска (только цифры):")
+        user_input = input(">> ")
+        try:
+            project_id = int(user_input)
+            return project_id
+        except ValueError:
+            print("ОШИБКА: Вы ввели не число. Попробуйте снова.")

@@ -1,9 +1,23 @@
-python -c '
-with open("data_service.py", "r", encoding="utf-8") as f:
-    text = f.read()
-target = "def add_new_project(title, lead, budget):\n"
-check = target + "    if not title or not str(title).strip():\n        raise ValueError(\"Название проекта не может быть пустым!\")\n    if not lead or not str(lead).strip():\n        raise ValueError(\"Руководитель проекта не может быть пустым!\")\n"
-if target in text and "не может быть пустым" not in text:
-    with open("data_service.py", "w", encoding="utf-8") as f:
-        f.write(text.replace(target, check, 1))
-' && python -m unittest -v test_e2e.py
+# Система учета IT-проектов «Компания по разработке программных продуктов»
+
+Программный продукт для ведения реестра IT-проектов (`id`, `title`, `lead`, `budget`), формирования аналитических отчетов и контроля целостности данных.
+
+## Структура проекта
+- `data_service.py` — сервис управления данными проектов (`PROJECTS_DB`), валидация и логирование в `company.log`.
+- `report_service.py` — модуль формирования сводных отчетов, карточек проектов и интерактивного ввода ID.
+- `exceptions.py` — пользовательские исключения (`CompanyError`, `ProjectExistsError`).
+- `main.py` — точка входа в приложение.
+- `test_*.py` — комплекс автоматических тестов (модульные, интеграционные, UI, E2E, нагрузочные).
+
+## Запуск программы и тестов
+Запуск основного сценария:
+```bash
+python main.py
+```
+
+Запуск полного набора автоматических тестов:
+```bash
+python -m unittest discover -v
+```
+# конец файла
+онец файла
